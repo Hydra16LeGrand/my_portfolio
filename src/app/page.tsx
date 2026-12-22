@@ -1,27 +1,27 @@
-import Navbar from "@/components/navbar";
+import SiteHeader from "@/components/site-header";
 import Hero from "@/components/hero";
-import Expertise from "@/components/expertise";
-import Experience from "@/components/experience";
+import Approach from "@/components/approach";
 import Projects from "@/components/projects";
+import Experience from "@/components/experience";
 import Skills from "@/components/skills";
-import Formation from "@/components/formation";
+import Certifications from "@/components/certifications";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
 
 export default function Home() {
-  return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Expertise />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Formation />
-        <Contact />
-      </main>
-      <Footer />
-    </>
-  );
+    return (
+        <>
+            <SiteHeader />
+            <main id="contenu">
+                <Hero />
+                <Approach />
+                <Projects />
+                <Experience />
+                <Skills />
+                <Certifications />
+                <Contact />
+            </main>
+            <Footer />
+        </>
+    );
 }
