@@ -65,6 +65,17 @@ export const skillGroups: SkillGroup[] = [
         ],
     },
     {
+        title: "Entraînement et calcul haute performance",
+        items: [
+            "Fine-tuning LoRA et QLoRA",
+            "Pré-entraînement continu",
+            "Entraînement de tokenizer",
+            "Hugging Face (Transformers, PEFT, TRL)",
+            "PyTorch",
+            "Supercalculateur national du CNCCI",
+        ],
+    },
+    {
         title: "Microsoft 365 et Power Platform",
         items: ["SharePoint", "Power Automate", "Power Apps", "Power BI"],
     },
@@ -78,6 +89,7 @@ export const skillGroups: SkillGroup[] = [
             "ETL",
             "Contrôles qualité",
             "Référentiels",
+            "Constitution de corpus (scraping, OCR)",
         ],
     },
     {
@@ -116,5 +128,5 @@ export const skillGroups: SkillGroup[] = [
 
 export const languages = [
     { name: "Français", level: "langue maternelle" },
-    { name: "Anglais", level: "professionnel" },
+    { name: "Anglais", level: "intermédiaire" },
 ];

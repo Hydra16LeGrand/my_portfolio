@@ -1,8 +1,8 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import Flow from "@/components/flow";
 import Reveal from "@/components/reveal";
 import SectionHeading from "@/components/section-heading";
-import { caseStudies, lessons, sideProjects, type CaseStudy } from "@/content/projects";
+import { caseStudies, lessons, moreProjects, sideProjects, type CaseStudy, type SideProject } from "@/content/projects";
 
 function CaseStudyBlock({ study }: { study: CaseStudy }) {
     const titleId = `${study.id}-title`;
@@ -67,6 +67,60 @@ function CaseStudyBlock({ study }: { study: CaseStudy }) {
     );
 }
 
+function SideProjectBody({ project }: { project: SideProject }) {
+    return (
+        <>
+            <div className="md:col-span-3">
+                <p className="eyebrow text-terra">{project.year}</p>
+                <p className="mt-1 text-sm text-ink-soft">{project.kind}</p>
+                {project.badge ? (
+                    <span className="eyebrow mt-3 inline-block rounded-full bg-sun px-2.5 py-1 text-[0.7rem] text-[#1d2b27]">
+                        {project.badge}
+                    </span>
+                ) : null}
+            </div>
+            <div className="md:col-span-9">
+                <h4 className="font-display text-2xl font-semibold">{project.name}</h4>
+                <p className="mt-2 text-ink-soft">{project.description}</p>
+                {project.highlights ? (
+                    <dl className="mt-5 grid gap-4 sm:grid-cols-3">
+                        {project.highlights.map((item) => (
+                            <div key={item.value}>
+                                <dt className="font-display text-2xl font-semibold text-terra">
+                                    {item.value}
+                                </dt>
+                                <dd className="text-sm leading-snug text-ink-soft">{item.label}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                ) : null}
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <ul className="flex flex-wrap gap-2" aria-label={`Technologies : ${project.name}`}>
+                        {project.stack.map((tech) => (
+                            <li key={tech} className="tag">
+                                {tech}
+                            </li>
+                        ))}
+                    </ul>
+                    {project.links.map((link) => (
+                        <a
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="link inline-flex items-center gap-1 text-[0.95rem]"
+                        >
+                            {link.label}
+                            <ArrowUpRight aria-hidden="true" className="size-4" />
+                            <span className="sr-only"> (nouvel onglet)</span>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </>
+    );
+}
+
 export default function Projects() {
     return (
         <section
@@ -104,8 +158,8 @@ export default function Projects() {
                 <Reveal>
                     <h3 className="text-3xl font-semibold sm:text-4xl">Autres réalisations</h3>
                     <p className="mt-3 max-w-2xl text-ink-soft">
-                        Missions chez Progistack et projets personnels, de ma première marketplace en 2021 à une
-                        plateforme RAG évaluée question par question.
+                        Missions chez Progistack, recherche et projets personnels, de 2021 à aujourd&apos;hui : RAG,
+                        fine-tuning, MCP et données.
                     </p>
                 </Reveal>
 
@@ -113,57 +167,26 @@ export default function Projects() {
                     {sideProjects.map((project) => (
                         <li key={project.name}>
                             <Reveal className="grid gap-4 py-8 md:grid-cols-12 md:gap-8">
-                                <div className="md:col-span-3">
-                                    <p className="eyebrow text-terra">{project.year}</p>
-                                    <p className="mt-1 text-sm text-ink-soft">{project.kind}</p>
-                                    {project.badge ? (
-                                        <span className="eyebrow mt-3 inline-block rounded-full bg-sun px-2.5 py-1 text-[0.7rem] text-[#1d2b27]">
-                                            {project.badge}
-                                        </span>
-                                    ) : null}
-                                </div>
-                                <div className="md:col-span-9">
-                                    <h4 className="font-display text-2xl font-semibold">{project.name}</h4>
-                                    <p className="mt-2 text-ink-soft">{project.description}</p>
-                                    {project.highlights ? (
-                                        <dl className="mt-5 grid gap-4 sm:grid-cols-3">
-                                            {project.highlights.map((item) => (
-                                                <div key={item.value}>
-                                                    <dt className="font-display text-2xl font-semibold text-terra">
-                                                        {item.value}
-                                                    </dt>
-                                                    <dd className="text-sm leading-snug text-ink-soft">{item.label}</dd>
-                                                </div>
-                                            ))}
-                                        </dl>
-                                    ) : null}
-                                    <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-                                        <ul className="flex flex-wrap gap-2" aria-label={`Technologies : ${project.name}`}>
-                                            {project.stack.map((tech) => (
-                                                <li key={tech} className="tag">
-                                                    {tech}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                        {project.links.map((link) => (
-                                            <a
-                                                key={link.href}
-                                                href={link.href}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="link inline-flex items-center gap-1 text-[0.95rem]"
-                                            >
-                                                {link.label}
-                                                <ArrowUpRight aria-hidden="true" className="size-4" />
-                                                <span className="sr-only"> (nouvel onglet)</span>
-                                            </a>
-                                        ))}
-                                    </div>
-                                </div>
+                                <SideProjectBody project={project} />
                             </Reveal>
                         </li>
                     ))}
                 </ul>
+
+                <details className="group mt-8">
+                    <summary className="btn btn-ghost cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                        <span className="group-open:hidden">Voir plus de projets ({moreProjects.length})</span>
+                        <span className="hidden group-open:inline">Masquer les autres projets</span>
+                        <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <ul className="mt-8 divide-y divide-line border-y border-line">
+                        {moreProjects.map((project) => (
+                            <li key={project.name} className="grid gap-4 py-8 md:grid-cols-12 md:gap-8">
+                                <SideProjectBody project={project} />
+                            </li>
+                        ))}
+                    </ul>
+                </details>
             </div>
         </section>
     );

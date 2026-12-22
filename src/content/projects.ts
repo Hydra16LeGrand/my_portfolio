@@ -145,7 +145,7 @@ export type SideProject = {
     badge?: string;
 };
 
-// Du plus récent au plus ancien.
+// Sélection affichée d'emblée, du plus récent au plus ancien.
 export const sideProjects: SideProject[] = [
     {
         year: "2026",
@@ -174,35 +174,17 @@ export const sideProjects: SideProject[] = [
         links: [{ label: "Code", href: "https://github.com/Hydra16LeGrand/free-inference" }],
     },
     {
-        year: "2026",
-        name: "Agent d'analyse électorale",
-        kind: "Text-to-SQL et RAG",
+        year: "2025",
+        name: "Modèle de traduction dioula ↔ français",
+        kind: "Recherche · fine-tuning",
         description:
-            "Un chatbot qui interroge les résultats des élections locales ivoiriennes : SQL pour les questions chiffrées, RAG pour les résumés, graphiques automatiques. Les requêtes passent par des garde-fous : pas de suppression, limite automatique, liste de tables autorisées.",
-        stack: ["Python", "PostgreSQL", "LlamaIndex", "Streamlit"],
-        links: [{ label: "Code", href: "https://github.com/Hydra16LeGrand/elections-ai-agent" }],
-    },
-    {
-        year: "2026",
-        name: "Hub des bases de données clients",
-        kind: "Ingénierie logicielle",
-        description:
-            "Un hub qui regroupe en un seul endroit les bases de données de tous les clients de l'intégrateur pour lequel je travaillais. Les droits passent par des rôles (RBAC), au moindre privilège : chacun n'accède qu'à ce dont il a besoin, et chaque connexion est tracée. Des connecteurs relient ces bases aux systèmes qui les exploitent : connexion OAuth 2.0 à usage unique, synchronisation des utilisateurs, contrôle des sessions, sauvegardes à distance avec anonymisation.",
-        stack: ["Python", "PostgreSQL", "RBAC", "OAuth 2.0", "XML-RPC", "Odoo"],
-        links: [
-            { label: "Code du hub", href: "https://github.com/Hydra16LeGrand/odoo_db_remote_management" },
-            { label: "Module sessions", href: "https://github.com/Hydra16LeGrand/odoo_hub_session_control" },
-            { label: "Module sauvegardes", href: "https://github.com/Hydra16LeGrand/odoo_remote_backup" },
+            "J'ai adapté Llama 3.1 8B à la traduction entre le dioula et le français. Le premier essai a fait oublier le français au modèle (catastrophic forgetting), le deuxième a souffert de données mal nettoyées. La version finale combine un tokenizer réentraîné, un pré-entraînement continu bilingue et un fine-tuning QLoRA sur des paires de phrases nettoyées. Une interface web permet de l'essayer, avec des réponses en streaming.",
+        highlights: [
+            { value: "74\u00a0000", label: "paires de phrases nettoyées pour le fine-tuning" },
+            { value: "≈\u00a080\u00a0%", label: "d'exactitude sur le jeu de test, contre 60\u00a0% à l'itération précédente" },
+            { value: "70\u00a0h", label: "d'entraînement GPU pour la version finale" },
         ],
-    },
-    {
-        // Concept volontairement non décrit avant le lancement.
-        year: "2026",
-        name: "Application mobile grand public",
-        kind: "Projet personnel · en cours",
-        description:
-            "Une application iOS et Android pour le marché ivoirien, en cours de développement. Le concept reste confidentiel jusqu'au lancement. Côté technique : comptes utilisateurs, base de données Supabase, géolocalisation et cartes.",
-        stack: ["React Native", "Expo", "TypeScript", "Supabase"],
+        stack: ["Llama 3.1 8B", "PyTorch", "Hugging Face", "PEFT", "QLoRA", "Streamlit"],
         links: [],
     },
     {
@@ -236,6 +218,55 @@ export const sideProjects: SideProject[] = [
         description:
             "Un assistant de cours pour les étudiants de l'INPHB, construit sur l'API d'OpenAI quelques mois après la sortie de ChatGPT. Un prompt système cadrait ses réponses sur les cours. Plus de 100 étudiants l'ont utilisé. Je l'ai arrêté à cause du coût de l'API à l'époque : depuis, je mesure le coût de chaque appel dès la conception.",
         stack: ["API OpenAI", "Prompt système"],
+        links: [],
+    },
+];
+
+// Projets affichés avec le bouton « Voir plus », du plus récent au plus ancien.
+export const moreProjects: SideProject[] = [
+    {
+        year: "2026",
+        name: "Hub des bases de données clients",
+        kind: "Ingénierie logicielle",
+        description:
+            "Un hub qui regroupe en un seul endroit les bases de données de tous les clients de l'intégrateur pour lequel je travaillais. Les droits passent par des rôles (RBAC), au moindre privilège : chacun n'accède qu'à ce dont il a besoin, et chaque connexion est tracée. Des connecteurs relient ces bases aux systèmes qui les exploitent : connexion OAuth 2.0 à usage unique, synchronisation des utilisateurs, contrôle des sessions, sauvegardes à distance avec anonymisation.",
+        stack: ["Python", "PostgreSQL", "RBAC", "OAuth 2.0", "XML-RPC", "Odoo"],
+        links: [
+            { label: "Code du hub", href: "https://github.com/Hydra16LeGrand/odoo_db_remote_management" },
+            { label: "Module sessions", href: "https://github.com/Hydra16LeGrand/odoo_hub_session_control" },
+            { label: "Module sauvegardes", href: "https://github.com/Hydra16LeGrand/odoo_remote_backup" },
+        ],
+    },
+    {
+        year: "2026",
+        name: "Agent d'analyse électorale",
+        kind: "Text-to-SQL et RAG",
+        description:
+            "Un chatbot qui interroge les résultats des élections locales ivoiriennes : SQL pour les questions chiffrées, RAG pour les résumés, graphiques automatiques. Les requêtes passent par des garde-fous : pas de suppression, limite automatique, liste de tables autorisées.",
+        stack: ["Python", "PostgreSQL", "LlamaIndex", "Streamlit"],
+        links: [{ label: "Code", href: "https://github.com/Hydra16LeGrand/elections-ai-agent" }],
+    },
+    {
+        // Concept volontairement non décrit avant le lancement.
+        year: "2026",
+        name: "Application mobile grand public",
+        kind: "Projet personnel · en cours",
+        description:
+            "Une application iOS et Android pour le marché ivoirien, en cours de développement. Le concept reste confidentiel jusqu'au lancement. Côté technique : comptes utilisateurs, base de données Supabase, géolocalisation et cartes.",
+        stack: ["React Native", "Expo", "TypeScript", "Supabase"],
+        links: [],
+    },
+    {
+        year: "2025",
+        name: "Corpus juridique ivoirien",
+        kind: "Recherche · données",
+        description:
+            "Un corpus de documents juridiques ivoiriens, collectés puis nettoyés pour entraîner un modèle spécialisé : jurisprudence OHADA et de la Cour suprême, Journal officiel numérisé par OCR, doctrine. Des scrapers dédiés, un contrôle qualité et une analyse de couverture accompagnent les données.",
+        highlights: [
+            { value: "3\u00a0723", label: "documents collectés et nettoyés" },
+            { value: "1,9\u00a0Go", label: "de jurisprudence, de textes officiels et de doctrine" },
+        ],
+        stack: ["Python", "Scraping", "OCR (Tesseract)", "Nettoyage de données"],
         links: [],
     },
     {
