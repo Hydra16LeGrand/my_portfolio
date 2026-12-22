@@ -28,7 +28,7 @@ export const certificates: Credential[] = [
         date: "mai 2026",
     },
     {
-        title: "Model Context Protocol (MCP)",
+        title: "Introduction to Model Context Protocol",
         issuer: "Anthropic",
         date: "mars 2026",
         pdf: "/certifications/certificate-MCP.pdf",

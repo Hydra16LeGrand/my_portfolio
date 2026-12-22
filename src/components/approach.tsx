@@ -4,7 +4,7 @@ import { approach } from "@/content/site";
 
 export default function Approach() {
     return (
-        <section aria-labelledby="approche-title" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
+        <section aria-labelledby="approche-title" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
             <SectionHeading
                 id="approche-title"
                 index="01"

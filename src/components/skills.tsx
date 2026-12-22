@@ -7,7 +7,7 @@ export default function Skills() {
         <section
             id="competences"
             aria-labelledby="competences-title"
-            className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28"
+            className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24"
         >
             <SectionHeading
                 id="competences-title"

@@ -6,7 +6,7 @@ import { certificates, education, inProgress } from "@/content/certifications";
 export default function Certifications() {
     return (
         <section id="certifications" aria-labelledby="certifications-title" className="bg-sand">
-            <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
+            <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
                 <SectionHeading
                     id="certifications-title"
                     index="05"
@@ -82,7 +82,12 @@ export default function Certifications() {
                                             <span className="sr-only"> (PDF, nouvel onglet)</span>
                                         </a>
                                     ) : (
-                                        <div className="flex gap-3 py-4">{content}</div>
+                                        <div className="flex gap-3 py-4">
+                                            {content}
+                                            <span className="eyebrow mt-1 shrink-0 text-[0.7rem] text-muted">
+                                                Sur demande
+                                            </span>
+                                        </div>
                                     )}
                                 </li>
                             );

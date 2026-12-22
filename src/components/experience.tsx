@@ -5,7 +5,7 @@ import { jobs } from "@/content/experience";
 export default function Experience() {
     return (
         <section id="parcours" aria-labelledby="parcours-title" className="bg-sand">
-            <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
+            <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
                 <SectionHeading
                     id="parcours-title"
                     index="03"

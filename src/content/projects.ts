@@ -35,7 +35,7 @@ export const caseStudies: CaseStudy[] = [
         name: "Plateforme de traitement de documents",
         tagline: "Transformer des documents en données fiables",
         summary:
-            "Une plateforme web qui reçoit des documents (PDF, scans), en extrait automatiquement les données, les fait vérifier par une personne, puis les transmet aux systèmes de l'entreprise. Elle traite par exemple des factures, des factures normalisées électroniques (FNE) et des documents logistiques.",
+            "Une plateforme web qui reçoit des documents (PDF, scans), en extrait automatiquement les données, les fait vérifier par une personne, puis les transmet aux systèmes de l'entreprise. Elle traite par exemple des factures, des factures normalisées électroniques (FNE) et d'autres documents métier.",
         featuresTitle: "Ce qu'elle fait",
         role: "J'ai conçu l'architecture complète du produit : découpage en modules, modèle de données, gestion des accès, intégration avec l'écosystème Microsoft. Je l'ai fait évoluer de bout en bout, du premier prototype à la mise en production.",
         features: [
@@ -94,7 +94,7 @@ export const caseStudies: CaseStudy[] = [
         summary:
             "Il coordonne plusieurs agents d'IA et les outils déjà en place dans l'entreprise, étape par étape, et fait intervenir un humain quand l'IA n'est pas assez sûre d'elle.",
         featuresTitle: "Ce qu'il fait",
-        role: "J'ai conçu son architecture : le modèle de « systèmes » réutilisables, la composition des agents en étapes, le moteur d'exécution et la communication avec la plateforme de documents. Je l'ai pensé pour que de nouveaux agents se créent sans écrire de code.",
+        role: "J'ai conçu son architecture : le modèle de «\u00a0systèmes\u00a0» réutilisables, la composition des agents en étapes, le moteur d'exécution et la communication avec la plateforme de documents. Je l'ai pensé pour que de nouveaux agents se créent sans écrire de code.",
         features: [
             "Il décrit chaque système externe une seule fois (connexion, entrées, sorties) et le réutilise dans plusieurs agents.",
             "Il permet de construire un agent depuis un studio à formulaires, en assemblant des étapes et des sous-étapes.",
@@ -181,7 +181,7 @@ export const sideProjects: SideProject[] = [
             "J'ai adapté Llama 3.1 8B à la traduction entre le dioula et le français. Le premier essai a fait oublier le français au modèle (catastrophic forgetting), le deuxième a souffert de données mal nettoyées. La version finale combine un tokenizer réentraîné, un pré-entraînement continu bilingue et un fine-tuning QLoRA sur des paires de phrases nettoyées. Une interface web permet de l'essayer, avec des réponses en streaming.",
         highlights: [
             { value: "74\u00a0000", label: "paires de phrases nettoyées pour le fine-tuning" },
-            { value: "≈\u00a080\u00a0%", label: "d'exactitude sur le jeu de test, contre 60\u00a0% à l'itération précédente" },
+            { value: "≈\u00a080\u00a0%", label: "des tokens prédits correctement en fin de fine-tuning, contre 60\u00a0% à l'itération précédente" },
             { value: "70\u00a0h", label: "d'entraînement GPU pour la version finale" },
         ],
         stack: ["Llama 3.1 8B", "PyTorch", "Hugging Face", "PEFT", "QLoRA", "Streamlit"],

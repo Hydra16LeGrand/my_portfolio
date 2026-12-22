@@ -126,14 +126,14 @@ export default function Projects() {
         <section
             id="projets"
             aria-labelledby="projets-title"
-            className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28"
+            className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24"
         >
             <SectionHeading
                 id="projets-title"
                 index="02"
                 label="Projets"
                 title="Deux plateformes qui mettent l'IA au travail."
-                intro="Je les ai conçues et je les fais évoluer en mission. Elles lisent des documents de logistique et de facturation, et coordonnent des agents IA avec les outils déjà en place."
+                intro="Je les ai conçues et je les fais évoluer en mission. Elles lisent des factures et d'autres documents métier, et coordonnent des agents IA avec les outils déjà en place."
             />
 
             <div className="space-y-20 md:space-y-28">
@@ -142,7 +142,7 @@ export default function Projects() {
                 ))}
             </div>
 
-            <Reveal className="mt-20 rounded-2xl bg-ink px-6 py-8 text-paper sm:px-10 sm:py-10 md:mt-28">
+            <Reveal className="mt-20 rounded-2xl bg-ink px-6 py-8 text-paper sm:px-10 sm:py-10 md:mt-24">
                 <h3 className="text-2xl font-semibold sm:text-3xl">Ce que ces deux projets m&apos;ont appris</h3>
                 <ul className="mt-6 grid gap-x-10 gap-y-3 sm:grid-cols-2">
                     {lessons.map((lesson) => (
@@ -154,7 +154,7 @@ export default function Projects() {
                 </ul>
             </Reveal>
 
-            <div className="mt-24 md:mt-32">
+            <div className="mt-24 md:mt-28">
                 <Reveal>
                     <h3 className="text-3xl font-semibold sm:text-4xl">Autres réalisations</h3>
                     <p className="mt-3 max-w-2xl text-ink-soft">

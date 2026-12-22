@@ -12,7 +12,7 @@ const channels = [
 
 export default function Contact() {
     return (
-        <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
+        <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
                 <Reveal className="lg:col-span-5">
                     <p className="eyebrow mb-4 flex items-center gap-3 text-terra">
