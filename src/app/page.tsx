@@ -7,6 +7,8 @@ import Skills from "@/components/skills";
 import Certifications from "@/components/certifications";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
+import Assistant from "@/components/assistant";
+import { isAssistantConfigured } from "@/lib/assistant-config";
 
 export default function Home() {
     return (
@@ -22,6 +24,8 @@ export default function Home() {
                 <Contact />
             </main>
             <Footer />
+            {/* Affiché seulement si la clé d'API est configurée au build. */}
+            {isAssistantConfigured() ? <Assistant /> : null}
         </>
     );
 }
